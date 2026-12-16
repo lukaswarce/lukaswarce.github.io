@@ -20,6 +20,16 @@ export type BuildingUpdate = {
 // { date: '2026-10-01', project: 'Chaucheros', category: 'Product', update: { en: '…', es: '…' } },
 export const buildingUpdates: BuildingUpdate[] = [
   {
+    date: '2026-12-16',
+    project: 'Chaucheros',
+    category: 'Product',
+    update: {
+      en: 'Onboarding the first Chaucheros and businesses before we take orders. Clients will pay per work order, with no subscription.',
+      es: 'Estamos sumando a los primeros Chaucheros y empresas antes de tomar pedidos. Los clientes pagarán por orden de trabajo, sin suscripción.',
+    },
+    link: { label: { en: 'Get notified', es: 'Avísame cuando abra' }, url: 'https://chaucheros.com' },
+  },
+  {
     date: '2026-09-26',
     project: 'lukaswarce.com',
     category: 'Engineering',
