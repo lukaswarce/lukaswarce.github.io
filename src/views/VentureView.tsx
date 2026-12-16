@@ -80,7 +80,7 @@ export function VentureView({ locale, slug }: { locale: Locale; slug: string }) 
               {v.links.map((l) => (
                 <li key={l.url}>
                   <a href={l.url} className="link-arrow" rel="noopener">
-                    {l.label} <span aria-hidden="true">→</span>
+                    {typeof l.label === 'string' ? l.label : l.label[locale]} <span aria-hidden="true">→</span>
                   </a>
                 </li>
               ))}

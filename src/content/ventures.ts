@@ -25,7 +25,8 @@ export type Venture = {
   category: L;
   /** Resultados tal como aparecen en el CV. */
   highlights: L<string[]>;
-  links: { label: string; url: string }[];
+  /** label: texto fijo, o uno por idioma. */
+  links: { label: string | L<string>; url: string }[];
   featured?: boolean;
   /** Datos que Christian debe confirmar antes de darlos por buenos. */
   review?: string;
@@ -41,13 +42,17 @@ export const ventures: Venture[] = [
     },
     description: {
       en: [
-        'Chaucheros turns needs and goals into work orders that can be executed by people, by AI agents, or by humans and AI working together.',
-        'Its core idea: from a need to a workforce.',
+        'Tell Beagle AI what you need, in your own words. Beagle turns it into a clear work order and connects you with verified Chaucheros: people, AI agents, or both working together.',
+        'You choose who to hire. Creating an account is free, and you pay per work order, with no subscription.',
+        'It covers home services and professionals, from an electrician or an accountant to a developer, across Latin America, the United States and Canada.',
+        "We're not taking orders yet: we're onboarding Chaucheros and businesses first. Sign up at chaucheros.com and we'll let you know when it opens.",
         'Chaucheros is a product of Allpa Technologies Inc. (Canada).',
       ],
       es: [
-        'Chaucheros transforma necesidades y objetivos en órdenes de trabajo que pueden ejecutar personas, agentes de IA o personas e IA trabajando juntas.',
-        'Su idea central: de una necesidad a una fuerza de trabajo.',
+        'Cuéntale a Beagle AI lo que necesitas, con tus palabras. Beagle lo convierte en una orden de trabajo clara y te conecta con Chaucheros verificados: personas, agentes de IA o los dos trabajando juntos.',
+        'Tú eliges a quién contratar. Crear tu cuenta es gratis y pagas por orden de trabajo, sin suscripción.',
+        'Sirve para servicios a domicilio y profesionales, desde un electricista o un contador hasta un programador, en Latinoamérica, Estados Unidos y Canadá.',
+        'Todavía no tomamos pedidos: primero estamos sumando Chaucheros y empresas. Deja tu cuenta en chaucheros.com y te avisamos cuando abra.',
         'Chaucheros es un producto de Allpa Technologies Inc. (Canadá).',
       ],
     },
@@ -56,7 +61,7 @@ export const ventures: Venture[] = [
     status: 'building',
     category: { en: 'AI · Future of Work · Marketplace', es: 'IA · Futuro del trabajo · Marketplace' },
     highlights: { en: [], es: [] },
-    links: [{ label: 'chaucheros.com', url: 'https://chaucheros.com' }],
+    links: [{ label: { en: 'Get notified', es: 'Avísame cuando abra' }, url: 'https://chaucheros.com' }],
     featured: true,
     review: 'Añadir fecha de inicio cuando Christian la confirme.',
   },
