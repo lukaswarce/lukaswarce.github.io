@@ -65,22 +65,6 @@
 <priority>0.8</priority>
 </url>
 <url>
-<loc>https://lukaswarce.com/writing/</loc>
-<xhtml:link rel="alternate" hreflang="en" href="https://lukaswarce.com/writing/" />
-<xhtml:link rel="alternate" hreflang="es" href="https://lukaswarce.com/es/writing/" />
-<xhtml:link rel="alternate" hreflang="x-default" href="https://lukaswarce.com/writing/" />
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://lukaswarce.com/es/writing/</loc>
-<xhtml:link rel="alternate" hreflang="en" href="https://lukaswarce.com/writing/" />
-<xhtml:link rel="alternate" hreflang="es" href="https://lukaswarce.com/es/writing/" />
-<xhtml:link rel="alternate" hreflang="x-default" href="https://lukaswarce.com/writing/" />
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
 <loc>https://lukaswarce.com/now/</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://lukaswarce.com/now/" />
 <xhtml:link rel="alternate" hreflang="es" href="https://lukaswarce.com/es/now/" />
