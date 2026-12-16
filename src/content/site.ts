@@ -44,7 +44,6 @@ export const siteConfig = {
   },
 
   contact: {
-    // REVISAR: confirmar que hello@lukaswarce.com recibe correo antes de publicar.
     email: 'hello@lukaswarce.com',
     types: {
       en: ['Business', 'Startups', 'Research', 'Media & Podcasts', 'Collaborations'],

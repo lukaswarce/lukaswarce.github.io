@@ -8,7 +8,7 @@ export function FounderDashboard({ locale }: { locale: Locale }) {
   const items = dashboard.filter((d) => d.value);
   return (
     <div>
-      <dl className={`grid grid-cols-2 border-t border-l border-line ${items.length > 2 ? 'lg:grid-cols-4' : ''}`}>
+      <dl className={`grid grid-cols-2 border-t border-l border-line ${items.length === 4 ? 'lg:grid-cols-4' : items.length === 3 ? 'lg:grid-cols-3' : ''}`}>
         {items.map((d) => (
           <div key={d.key} className="border-r border-b border-line p-5 sm:p-6">
             <dt className="eyebrow">{t.dashboard[d.key].area}</dt>

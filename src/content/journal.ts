@@ -84,11 +84,11 @@ export const readingTime = (a: Article) =>
 export type NowKey = 'building' | 'exploring' | 'learning' | 'publishing' | 'goal';
 
 export const now: { updatedAt: string; items: { key: NowKey; value: L | null }[] } = {
-  updatedAt: '2026-09-26',
+  updatedAt: '2026-12-16',
   items: [
     { key: 'building', value: { en: 'Chaucheros', es: 'Chaucheros' } },
     { key: 'exploring', value: { en: 'AI agents and the future of work', es: 'Agentes de IA y el futuro del trabajo' } },
-    { key: 'learning', value: null },
+    { key: 'learning', value: { en: 'Spec-driven development', es: 'Desarrollo guiado por especificaciones (spec-driven)' } },
     { key: 'publishing', value: null },
     { key: 'goal', value: null },
   ],
@@ -103,6 +103,6 @@ export type DashboardKey = 'building' | 'publishing' | 'learning' | 'community';
 export const dashboard: { key: DashboardKey; value: string | null; source: string }[] = [
   { key: 'building', value: 'Chaucheros', source: 'ventures.ts' },
   { key: 'publishing', value: String(publications.length), source: 'research.ts' },
-  { key: 'learning', value: null, source: 'manual' },
+  { key: 'learning', value: 'Spec-driven development', source: 'manual' },
   { key: 'community', value: null, source: 'Substack (not connected)' },
 ];

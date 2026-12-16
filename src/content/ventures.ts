@@ -56,9 +56,9 @@ export const ventures: Venture[] = [
     status: 'building',
     category: { en: 'AI · Future of Work · Marketplace', es: 'IA · Futuro del trabajo · Marketplace' },
     highlights: { en: [], es: [] },
-    links: [],
+    links: [{ label: 'chaucheros.com', url: 'https://chaucheros.com' }],
     featured: true,
-    review: 'Añadir fecha de inicio y enlace público cuando existan.',
+    review: 'Añadir fecha de inicio cuando Christian la confirme.',
   },
   {
     slug: 'kardot',

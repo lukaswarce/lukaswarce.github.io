@@ -145,7 +145,7 @@ export const experience: Role[] = [
 
 export const education: { degree: L; school: string; country: L }[] = [
   {
-    degree: { en: 'Master in Computer Science (Artificial Intelligence)', es: 'Maestría en Ciencias de la Computación (Inteligencia Artificial)' },
+    degree: { en: 'Master in Computer Science (Artificial Intelligence), in progress', es: 'Maestría en Ciencias de la Computación (Inteligencia Artificial), en curso' },
     school: 'Universidad Espíritu Santo (UEES)',
     country: { en: 'Ecuador', es: 'Ecuador' },
   },
