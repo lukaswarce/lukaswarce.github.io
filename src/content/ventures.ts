@@ -43,10 +43,12 @@ export const ventures: Venture[] = [
       en: [
         'Chaucheros turns needs and goals into work orders that can be executed by people, by AI agents, or by humans and AI working together.',
         'Its core idea: from a need to a workforce.',
+        'Chaucheros is a product of Allpa Technologies Inc. (Canada).',
       ],
       es: [
         'Chaucheros transforma necesidades y objetivos en órdenes de trabajo que pueden ejecutar personas, agentes de IA o personas e IA trabajando juntas.',
         'Su idea central: de una necesidad a una fuerza de trabajo.',
+        'Chaucheros es un producto de Allpa Technologies Inc. (Canadá).',
       ],
     },
     role: { en: 'Founder', es: 'Fundador' },
