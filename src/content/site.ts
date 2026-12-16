@@ -1,7 +1,11 @@
 /**
  * Configuración central del sitio. Nombre, identidad, mensajes y contacto viven
  * aquí una sola vez; los componentes los leen de este archivo.
+ * Los textos traducibles usan L (un valor por idioma, ver src/i18n/config.ts).
  */
+
+import { defaultLocale, localePath, type L, type Locale } from '@/i18n/config';
+import { publishedArticles } from './journal';
 
 export const siteConfig = {
   name: 'Christian Spana',
@@ -10,34 +14,53 @@ export const siteConfig = {
   /** Variante histórica usada en publicaciones académicas. Solo para contexto de research. */
   academicName: 'Cristian Espana',
   domain: 'https://lukaswarce.com',
-  locale: 'en',
-  /** Idiomas previstos. Hoy solo se publica inglés; `es` queda preparado. */
-  plannedLocales: ['en', 'es'] as const,
 
-  headline: 'I build technology companies.',
-  description: 'AI, software and startups — documented along the way.',
-  positioning: ['Tech Founder', 'AI Builder', 'Software Architect'],
-  tagline: 'Building technology, documenting the journey.',
-  mission: 'Building startups and AI products from Latin America to the world.',
+  headline: { en: 'I build technology companies.', es: 'Construyo empresas de tecnología.' } as L,
+  description: {
+    en: 'Founder of Chaucheros. AI engineer and software architect building multi-agent systems, cloud platforms and applied research since 2017, across Canada and Latin America.',
+    es: 'Fundador de Chaucheros. Ingeniero de IA y arquitecto de software: sistemas multiagente, plataformas en la nube e investigación aplicada desde 2017, entre Canadá y Latinoamérica.',
+  } as L,
+  positioning: {
+    en: ['Tech Founder', 'AI Engineer', 'Software Architect'],
+    es: ['Fundador tecnológico', 'Ingeniero de IA', 'Arquitecto de software'],
+  } as L<string[]>,
+  tagline: {
+    en: 'Building technology, documenting the journey.',
+    es: 'Construyo tecnología y documento el camino.',
+  } as L,
+  mission: {
+    en: 'Building startups and AI products from Latin America to the world.',
+    es: 'Construyo startups y productos de IA desde Latinoamérica para el mundo.',
+  } as L,
 
   portrait: {
     src: '/images/christian-spana.jpeg',
     width: 800,
     height: 800,
-    alt: 'Portrait of Christian Spana (lukaswarce)',
+    alt: {
+      en: 'Portrait of Christian Spana (lukaswarce)',
+      es: 'Retrato de Christian Spana (lukaswarce)',
+    } as L,
   },
 
   contact: {
-    // REVISAR: confirmar que hello@lukaswarce.com recibe correo antes de publicar.
     email: 'hello@lukaswarce.com',
-    types: ['Business', 'Startups', 'Research', 'Media & Podcasts', 'Collaborations'],
+    types: {
+      en: ['Business', 'Startups', 'Research', 'Media & Podcasts', 'Collaborations'],
+      es: ['Negocios', 'Startups', 'Investigación', 'Medios y podcasts', 'Colaboraciones'],
+    } as L<string[]>,
   },
 
   seo: {
-    title: 'Christian Spana (lukaswarce) — Tech Founder & AI Builder',
+    title: {
+      en: 'Christian Spana (lukaswarce) — Tech Founder & AI Builder',
+      es: 'Christian Spana (lukaswarce) — Fundador tecnológico y AI Builder',
+    } as L,
     titleTemplate: '%s — Christian Spana (lukaswarce)',
-    description:
-      'Christian Spana, known online as lukaswarce, is a technology entrepreneur and AI builder creating startups, software and AI products.',
+    description: {
+      en: 'Christian Spana (lukaswarce) is the founder of Chaucheros and an AI engineer and software architect with experience in multi-agent systems, cloud platforms and applied research in Canada and Latin America.',
+      es: 'Christian Spana (lukaswarce) es fundador de Chaucheros e ingeniero de IA y arquitecto de software, con experiencia en sistemas multiagente, plataformas en la nube e investigación aplicada en Canadá y Latinoamérica.',
+    } as L,
     ogImage: '/images/christian-spana.jpeg',
   },
 
@@ -52,12 +75,19 @@ export const siteConfig = {
   },
 } as const;
 
-export const nav = [
-  { label: 'About', href: '/about/' },
-  { label: 'Startups', href: '/startups/' },
-  { label: 'Research', href: '/research/' },
-  { label: 'Writing', href: '/writing/' },
-  { label: 'Now', href: '/now/' },
-] as const;
+/**
+ * Rutas sin prefijo de idioma; localePath() añade /es cuando toca.
+ * Escritos solo aparece en el menú cuando hay al menos un artículo publicado.
+ */
+const navItems: { label: L; path: string }[] = [
+  { label: { en: 'About', es: 'Sobre mí' }, path: '/about/' },
+  { label: { en: 'Startups', es: 'Startups' }, path: '/startups/' },
+  { label: { en: 'Research', es: 'Investigación' }, path: '/research/' },
+  { label: { en: 'Writing', es: 'Escritos' }, path: '/writing/' },
+  { label: { en: 'Now', es: 'Ahora' }, path: '/now/' },
+];
 
-export const absoluteUrl = (path = '/') => new URL(path, siteConfig.domain).href;
+export const nav = navItems.filter((n) => n.path !== '/writing/' || publishedArticles().length > 0);
+
+export const absoluteUrl = (path = '/', locale: Locale = defaultLocale) =>
+  new URL(localePath(locale, path), siteConfig.domain).href;
