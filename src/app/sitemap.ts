@@ -8,7 +8,10 @@ import { languageAlternates } from '@/lib/seo';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['/', '/about/', '/startups/', '/research/', '/writing/', '/now/', '/contact/'];
+  // Escritos entra al sitemap solo cuando hay artículos publicados.
+  const pages = ['/', '/about/', '/startups/', '/research/', '/writing/', '/now/', '/contact/'].filter(
+    (p) => p !== '/writing/' || publishedArticles().length > 0,
+  );
   const translated = [
     ...pages.map((p) => ({ path: p, priority: p === '/' ? 1 : 0.8 })),
     ...ventures.map((v) => ({ path: `/startups/${v.slug}/`, priority: 0.6 })),

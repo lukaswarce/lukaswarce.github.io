@@ -4,10 +4,12 @@ import { getDictionary } from '@/i18n/ui';
 
 export function FounderDashboard({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
+  // Solo se muestran las cifras que ya tienen valor.
+  const items = dashboard.filter((d) => d.value);
   return (
     <div>
-      <dl className="grid grid-cols-2 border-t border-l border-line lg:grid-cols-4">
-        {dashboard.map((d) => (
+      <dl className={`grid grid-cols-2 border-t border-l border-line ${items.length > 2 ? 'lg:grid-cols-4' : ''}`}>
+        {items.map((d) => (
           <div key={d.key} className="border-r border-b border-line p-5 sm:p-6">
             <dt className="eyebrow">{t.dashboard[d.key].area}</dt>
             <dd className="mt-6">

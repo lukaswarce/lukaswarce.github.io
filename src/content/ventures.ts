@@ -4,8 +4,8 @@
  *
  * Pendientes de revisión (no publicados hasta confirmar rol, periodo y estado):
  * - Safe Money: no aparece en el CV.
- * - Allpa Technologies: no aparece en el CV (solo como afiliación "AllpaTech"
- *   en un preprint de arXiv de 2020).
+ * - Allpa Technologies como venture propia: no aparece en el CV. Christian pidió
+ *   (16 dic 2026) decir que Chaucheros es producto de Allpa Technologies Inc. (Canadá).
  */
 
 import type { L } from '@/i18n/config';

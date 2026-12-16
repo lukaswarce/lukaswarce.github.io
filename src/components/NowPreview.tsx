@@ -2,9 +2,10 @@ import { now } from '@/content/journal';
 import type { Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n/ui';
 
-export function NowPreview({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+/** Solo muestra los campos con valor: un campo vacío se ve como sitio sin terminar. */
+export function NowPreview({ locale }: { locale: Locale; compact?: boolean }) {
   const t = getDictionary(locale);
-  const items = compact ? now.items.filter((i) => i.value) : now.items;
+  const items = now.items.filter((i) => i.value);
   return (
     <dl className="divide-y divide-line border-y border-line">
       {items.map((i) => (

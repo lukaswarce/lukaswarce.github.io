@@ -5,6 +5,7 @@
  */
 
 import { defaultLocale, localePath, type L, type Locale } from '@/i18n/config';
+import { publishedArticles } from './journal';
 
 export const siteConfig = {
   name: 'Christian Spana',
@@ -16,12 +17,12 @@ export const siteConfig = {
 
   headline: { en: 'I build technology companies.', es: 'Construyo empresas de tecnología.' } as L,
   description: {
-    en: 'AI, software and startups — documented along the way.',
-    es: 'IA, software y startups, documentados en el camino.',
+    en: 'Founder of Chaucheros. AI engineer and software architect building multi-agent systems, cloud platforms and applied research since 2017, across Canada and Latin America.',
+    es: 'Fundador de Chaucheros. Ingeniero de IA y arquitecto de software: sistemas multiagente, plataformas en la nube e investigación aplicada desde 2017, entre Canadá y Latinoamérica.',
   } as L,
   positioning: {
-    en: ['Tech Founder', 'AI Builder', 'Software Architect'],
-    es: ['Fundador tecnológico', 'AI Builder', 'Arquitecto de software'],
+    en: ['Tech Founder', 'AI Engineer', 'Software Architect'],
+    es: ['Fundador tecnológico', 'Ingeniero de IA', 'Arquitecto de software'],
   } as L<string[]>,
   tagline: {
     en: 'Building technology, documenting the journey.',
@@ -58,8 +59,8 @@ export const siteConfig = {
     } as L,
     titleTemplate: '%s — Christian Spana (lukaswarce)',
     description: {
-      en: 'Christian Spana, known online as lukaswarce, is a technology entrepreneur and AI builder creating startups, software and AI products.',
-      es: 'Christian Spana, conocido en internet como lukaswarce, es un emprendedor tecnológico y AI builder que crea startups, software y productos de IA.',
+      en: 'Christian Spana (lukaswarce) is the founder of Chaucheros and an AI engineer and software architect with experience in multi-agent systems, cloud platforms and applied research in Canada and Latin America.',
+      es: 'Christian Spana (lukaswarce) es fundador de Chaucheros e ingeniero de IA y arquitecto de software, con experiencia en sistemas multiagente, plataformas en la nube e investigación aplicada en Canadá y Latinoamérica.',
     } as L,
     ogImage: '/images/christian-spana.jpeg',
   },
@@ -75,14 +76,19 @@ export const siteConfig = {
   },
 } as const;
 
-/** Rutas sin prefijo de idioma; localePath() añade /es cuando toca. */
-export const nav: { label: L; path: string }[] = [
+/**
+ * Rutas sin prefijo de idioma; localePath() añade /es cuando toca.
+ * Escritos solo aparece en el menú cuando hay al menos un artículo publicado.
+ */
+const navItems: { label: L; path: string }[] = [
   { label: { en: 'About', es: 'Sobre mí' }, path: '/about/' },
   { label: { en: 'Startups', es: 'Startups' }, path: '/startups/' },
   { label: { en: 'Research', es: 'Investigación' }, path: '/research/' },
   { label: { en: 'Writing', es: 'Escritos' }, path: '/writing/' },
   { label: { en: 'Now', es: 'Ahora' }, path: '/now/' },
 ];
+
+export const nav = navItems.filter((n) => n.path !== '/writing/' || publishedArticles().length > 0);
 
 export const absoluteUrl = (path = '/', locale: Locale = defaultLocale) =>
   new URL(localePath(locale, path), siteConfig.domain).href;
