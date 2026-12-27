@@ -43,4 +43,4 @@ export const getSocials = (...keys: SocialKey[]) =>
 
 export const primarySocials = getSocials('linkedin', 'github', 'instagram', 'x', 'youtube', 'scholar');
 export const researchSocials = getSocials('scholar', 'orcid', 'researchgate', 'github');
-export const socialSocials = getSocials('instagram', 'x', 'tiktok', 'youtube', 'threads');
+export const socialSocials = getSocials('linkedin', 'github', 'instagram', 'x', 'tiktok', 'youtube', 'threads', 'facebook');
